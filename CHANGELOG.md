@@ -1,3 +1,5 @@
+## 2026-12-01
+- chore(deps): **battlelab v0.8.1 → v0.8.2**（vbash 与终端层修正，无 API 变更）——上游 `1ac0b28` 发版（tag 与 `master` 均已推 origin），跨五个提交：解析/求值分层收口（执行期不再解析源码）、重定向 fd 号生效与子 shell IO 隔离、进程替换 `<()`/`>()`（POSIX 走 FIFO，Windows 显式报错）、`[ -r ]`/`[ -w ]`/`[ -x ]` 与命令查找改用 `access` 语义（`-r` 对无写端 FIFO 不再阻塞）；另 `golang.org/x/sys` 随上游 v0.48.0 → v0.50.0，本仓经 MVS 一并为 v0.50.0（indirect）。本仓只升 `go.mod`/`go.sum`、**无代码适配**（只用 `agent`/`tools`/`ctty` 的既有 API）。**升级方式**：`GOFLAGS=-mod=mod GOSUMDB=off GOPROXY=direct go get github.com/LaoQi/battlelab@v0.8.2`（新 tag 的 sumdb 记录未缓存，与此前同因）；`go.sum` 经 `go mod tidy` 清掉旧版本哈希。**文档同步**：`AGENTS.md` 依赖段「当前 v0.8.0」改为 v0.8.2 实况。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`gofmt -l` 干净、`go test ./...`（17 包）、`go test -race ./runner/` 全绿。
 # Changelog
 
 ## 2026-11-27
