@@ -126,7 +126,7 @@ func newAgentCfg(t *testing.T, cfg *agent.Config, extra ...agent.Tool) *agent.Ag
 			wd, _ := os.Getwd()
 			return wd
 		},
-		ImageMaxBytes: agent.DefaultImageMaxBytes,
+		ImageMaxBytes: tools.DefaultImageMaxBytes,
 		ImageResize:   true,
 		ImageDetail:   "low",
 	})

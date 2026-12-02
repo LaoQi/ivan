@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/LaoQi/battlelab/agent"
+	"github.com/LaoQi/battlelab/tools"
 
 	"github.com/LaoQi/ivan/bus"
 )
@@ -50,7 +51,7 @@ func (r *Runner) sendFileTool(inst *instance) agent.Tool {
 func (r *Runner) sendFileRun(ctx context.Context, inst *instance, argsJSON string) string {
 	var a sendFileArgs
 	if err := json.Unmarshal([]byte(argsJSON), &a); err != nil {
-		return fmt.Sprintf(agent.MsgParseArgs, err)
+		return fmt.Sprintf(tools.MsgParseArgs, err)
 	}
 	if r.opts.SendFiles == nil {
 		return "error: 当前进程没有附件投递出口，无法发送文件"

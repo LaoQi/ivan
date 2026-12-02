@@ -14,6 +14,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/LaoQi/battlelab/agent"
+	"github.com/LaoQi/battlelab/tools"
 )
 
 var Version = "dev"
@@ -198,7 +199,7 @@ func Default() *Config {
 			RequestPerMinute: DefaultHTTPRequestPerMin,
 		},
 		GlobalAgents:  filepath.Join(home, filepath.FromSlash(GlobalAgentsSuffix)),
-		ImageMaxBytes: agent.DefaultImageMaxBytes,
+		ImageMaxBytes: tools.DefaultImageMaxBytes,
 		ImageResize:   true,
 		Path:          path,
 	}

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/LaoQi/battlelab/agent"
+	"github.com/LaoQi/battlelab/tools"
 
 	"github.com/LaoQi/ivan/schedule"
 )
@@ -73,7 +74,7 @@ func (r *Runner) scheduleTool(inst *instance) agent.Tool {
 func (r *Runner) scheduleToolRun(ctx context.Context, inst *instance, argsJSON string) string {
 	var a scheduleArgs
 	if err := json.Unmarshal([]byte(argsJSON), &a); err != nil {
-		return fmt.Sprintf(agent.MsgParseArgs, err)
+		return fmt.Sprintf(tools.MsgParseArgs, err)
 	}
 	sched := r.Scheduler()
 	if sched == nil {

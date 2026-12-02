@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/LaoQi/battlelab/agent"
+	"github.com/LaoQi/battlelab/tools"
 )
 
 const sendMessageDesc = `发一条消息给用户（主动出站，尽力而为广播）。
@@ -36,7 +37,7 @@ func (r *Runner) sendMessageTool(inst *instance) agent.Tool {
 func (r *Runner) sendMessageRun(ctx context.Context, argsJSON string) string {
 	var a sendMessageArgs
 	if err := json.Unmarshal([]byte(argsJSON), &a); err != nil {
-		return fmt.Sprintf(agent.MsgParseArgs, err)
+		return fmt.Sprintf(tools.MsgParseArgs, err)
 	}
 	text := strings.TrimSpace(a.Text)
 	if text == "" {
