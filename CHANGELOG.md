@@ -1,4 +1,6 @@
 ## 2026-12-03
+- chore(deps): **battlelab v0.8.2 → v0.9.0**（工具契约归 `tools` 门面、新增 `ShellRuntime`，破坏性）——上游 `9b072c8` 发版（tag 与 `master` 已推 origin）。破坏性面：`ToolResult.Meta` 换成 `Output`、`agent.Output`/`Stream`/`Chunk` 与 `DefaultImageMaxBytes`/`MsgParseArgs` 撤出、`Console`/`Lease` 移入 `tools/types`、`tools.Options`/`tools.Shell` 删除；本仓对应落点已在 `runner/pool.go`、`probe/probe_test.go`、三个内置工具与 `config` 同批改完，本笔只升 `go.mod`/`go.sum`。**升级方式**：`GOFLAGS=-mod=mod GOSUMDB=off GOPROXY=direct go get github.com/LaoQi/battlelab@v0.9.0`。**文档同步**：`AGENTS.md` 依赖段「当前 v0.8.2」改为 v0.9.0。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...` 全绿、`gofmt -l` 干净。
+## 2026-12-03
 - refactor(runner,probe): 工具装配改 `tools.Standard(tools.ShellConfig{...}, tools.ImageConfig{...})`——battlelab 同日删掉 `tools.Options` 影子副本，配置类型回归各包自有定义（门面以别名转出口，仍不必导入 `tools/shell`）。工作区闭包抽成局部变量，shell 与 image 共用。验证：`gofmt -l` 干净、`go build/vet ./...`、`go test ./...` 全绿。
 ## 2026-12-03
 - refactor(runner,config): 工具错误前缀与图像默认上限改从 `tools` 取——battlelab 同日把工具契约的出口收到 `tools`，`agent` 不再导出 `MsgParseArgs`/`DefaultImageMaxBytes`。`config` 一处默认值、`notifytool`/`scheduletool`/`sendfiletool` 三处参数解析失败文案改 `tools.*`；`agent.Tool`/`ToolResult`/`NewTool` 不动（agent API 词汇）。验证：`gofmt -l` 干净、`go build/vet ./...`、`go test ./...` 全绿。
