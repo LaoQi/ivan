@@ -26,7 +26,7 @@
 - 事件：`agent.Event` / `EventKind`（`EventRequestStart`/`EventReasoning`/`EventContent`/`EventToolStart`/`EventToolEnd`/`EventResponse`/`EventReasoningEnd`/`EventTurnEnd`）+ `agent.Sinks(...)`
 - 工具：`agent.Tool`、`agent.NewTool(name, desc, params, fn)`、`agent.ToolResult{Text, Meta, Images}`
 - 内建（免费获得）：`next_session`（会话交接）、`agent_custom`（模型运行时自调模型/思考等级）
-- 工具装配：`tools.Standard(tools.Options{ShellOverride, Home, Workspace: func() string, Console: nil, ImageMaxBytes, ImageResize, ImageDetail})`
+- 工具装配：`tools.Standard(tools.ShellConfig{Override, Home, Workspace: func() string, Console: nil}, tools.ImageConfig{Workspace, Home, MaxBytes, Resize, Detail})`
 
 `Console: nil` 时 `tools/shell` 落 `nullConsole`：`LendStdin` 给空租约，`LendFull` 返回 `ErrNoLend`。即 `interactive: true` 的命令在 ivan 中**明确报错而非挂死**，这是无人值守下需要的语义。
 

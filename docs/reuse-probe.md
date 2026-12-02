@@ -19,7 +19,7 @@
 | R4 | 会话可恢复 | ✅ | 新实例 `LoadSession(id)` 后消息数与文件路径均一致 |
 | R5 | 多实例并发（各自工作区）安全 | ✅ | 两实例并发 Ask，会话文件不同、输出互不污染，`-race` 干净 |
 | R6 | 事件面足够驱动通道与日志 | ✅ | content 事件可拼接还原文本；`data.EventLog` 落 jsonl 含 `turn_end`，零丢弃 |
-| R7 | 工作区语义 | ✅（需修装配） | `SwitchWorkspace` 后 `run_shell` 在新目录执行——**前提是装配层把 `tools.Options.Workspace` 接到 agent 的当前工作区** |
+| R7 | 工作区语义 | ✅（需修装配） | `SwitchWorkspace` 后 `run_shell` 在新目录执行——**前提是装配层把 `tools.ShellConfig.Workspace` 接到 agent 的当前工作区** |
 | R8 | 上下文用量可读 | ✅ | `EventResponse.ContextTokens=100`、`Stats().TotalTokens/Est` 均可用 |
 | R9 | 工作区隔离可避免互扰 | ✅ | 各自工作区的实例 `ListSessions()` 各见 1 条 |
 | R10 | per-turn 上下文注入可行（每实例一套工具实例） | ✅ | 两实例并发调用各自的 `turn_context` 工具，各读到自己的值，不串号 |
@@ -28,7 +28,7 @@
 ## 3 关键发现与设计影响
 
 1. **会话目录必须按会话键隔离**（R11）。tanya 的会话 id 是秒级时间戳，单个 `Agent` 实例语义是"单进程单工作区"。ivan 多会话并发时若共享工作区，会互相覆盖。**决定**：每个 `SessionKey` 一个独立 agent 工作区目录 `<data_dir>/agents/<key-slug>/`，会话落在该目录下（`session_mode: global`）；`run_shell` 的默认目录另由"项目目录"提供（配置项），不与会话目录耦合。已写入 `docs/sessions.md`。
-2. **`tools.Options.Workspace` 必须动态跟随 agent**（R7）。它是调用方闭包，`SwitchWorkspace` 不会自动同步；装配层要写成 `func() string { return ag.Workspace() }`（`ag` 在 `agent.New` 后赋值），否则命令永远跑在启动目录。已修正 `runner/runner.go`。
+2. **`tools.ShellConfig.Workspace` 必须动态跟随 agent**（R7）。它是调用方闭包，`SwitchWorkspace` 不会自动同步；装配层要写成 `func() string { return ag.Workspace() }`（`ag` 在 `agent.New` 后赋值），否则命令永远跑在启动目录。已修正 `runner/runner.go`。
 3. **交接续跑的真实请求节奏**（R3）：一轮"工具调用"回合 = 2 次请求（工具轮 + 收尾轮），`Continue` 再 1 次。ivan 的轮次/预算统计要按"请求"而非"回合"计费，否则预算会低估。
 
 ## 4 真机冒烟记录

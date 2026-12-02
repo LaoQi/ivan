@@ -115,20 +115,24 @@ func newCfg(t *testing.T, srv *fakellm.Server) *agent.Config {
 func newAgentCfg(t *testing.T, cfg *agent.Config, extra ...agent.Tool) *agent.Agent {
 	t.Helper()
 	var ag *agent.Agent
-	list, err := tools.Standard(tools.Options{
-		Home: os.Getenv("HOME"),
-		Workspace: func() string {
-			if ag != nil {
-				if ws := ag.Workspace(); ws != "" {
-					return ws
-				}
+	ws := func() string {
+		if ag != nil {
+			if ws := ag.Workspace(); ws != "" {
+				return ws
 			}
-			wd, _ := os.Getwd()
-			return wd
-		},
-		ImageMaxBytes: tools.DefaultImageMaxBytes,
-		ImageResize:   true,
-		ImageDetail:   "low",
+		}
+		wd, _ := os.Getwd()
+		return wd
+	}
+	list, err := tools.Standard(tools.ShellConfig{
+		Home:      os.Getenv("HOME"),
+		Workspace: ws,
+	}, tools.ImageConfig{
+		Workspace: ws,
+		Home:      os.Getenv("HOME"),
+		MaxBytes:  tools.DefaultImageMaxBytes,
+		Resize:    true,
+		Detail:    "low",
 	})
 	if err != nil {
 		t.Fatalf("tools.Standard: %v", err)

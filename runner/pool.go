@@ -251,14 +251,18 @@ func (r *Runner) buildAgent(inst *instance) (*agent.Agent, error) {
 	}
 	home, _ := os.UserHomeDir()
 	var ag *agent.Agent
-	list, err := tools.Standard(tools.Options{
-		ShellOverride: os.Getenv("IVAN_SHELL"),
-		Home:          home,
-		Workspace:     func() string { return currentWorkspace(ag, inst.ws) },
-		LookPath:      exec.LookPath,
-		ImageMaxBytes: r.cfg.ImageMaxBytes,
-		ImageResize:   r.cfg.ImageResize,
-		ImageDetail:   r.cfg.ImageDetail,
+	ws := func() string { return currentWorkspace(ag, inst.ws) }
+	list, err := tools.Standard(tools.ShellConfig{
+		Override:  os.Getenv("IVAN_SHELL"),
+		Home:      home,
+		Workspace: ws,
+		LookPath:  exec.LookPath,
+	}, tools.ImageConfig{
+		Workspace: ws,
+		Home:      home,
+		MaxBytes:  r.cfg.ImageMaxBytes,
+		Resize:    r.cfg.ImageResize,
+		Detail:    r.cfg.ImageDetail,
 	})
 	if err != nil {
 		return nil, err
