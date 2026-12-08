@@ -105,4 +105,4 @@ IVAN_DATA_DIR=/tmp/ivan-smoke go run . send "说点长的"       # TTY 下原地
 pkill -TERM -x ivan                      # 优雅停机（socket 与锁自动收尾，作业库随进程关闭）
 ```
 
-依赖：`github.com/LaoQi/battlelab` 经上层工作区的 `go.work`（`use ./ ../battlelab`）本地联调，`go.mod` 记的是**已发布版本**（当前 v0.9.0）、没有 `replace`，故 `GOWORK=off` 走发布版（钩子/`ForceHandoff`、`Client` 与请求形态解耦都已在 v0.8.0 里，`GOWORK=off go build/vet/test ./...` 已验证）；**已不直接依赖 tanya**，仅运行期借用其配置文件；需 **Go ≥ 1.26**（`modernc.org/sqlite v1.60.1` 的 go 指令要求，`go.mod`/`go.work` 已同步）。
+依赖：`github.com/LaoQi/battlelab` 经上层工作区的 `go.work`（`use ./ ../battlelab`）本地联调，`go.mod` 记的是**已发布版本**（当前 v0.9.1）、没有 `replace`，故 `GOWORK=off` 走发布版（钩子/`ForceHandoff`、`Client` 与请求形态解耦都已在 v0.8.0 里，`GOWORK=off go build/vet/test ./...` 已验证）；**已不直接依赖 tanya**，仅运行期借用其配置文件；需 **Go ≥ 1.26**（`modernc.org/sqlite v1.60.1` 的 go 指令要求，`go.mod`/`go.work` 已同步）。
