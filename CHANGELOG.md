@@ -1,3 +1,6 @@
+## 2026-12-17
+- chore(deps): **battlelab v0.9.4 → v0.9.5**（`agent_custom` 清理 action 与 `AttachOps.Prune` 改名 `Clear`）——上游 `d40d15d` 发版（tag `v0.9.5`）。**破坏性面**：`AttachOps.Prune()` → `Clear()`、action 集合改 `get/set/clear`（不保留 `prune` 别名）；本仓未引用 `AttachOps`，代码零适配，只升 `go.mod`/`go.sum`。**升级方式**：`GOWORK=off GOPRIVATE='github.com/LaoQi/*' go get github.com/LaoQi/battlelab@v0.9.5`，随后 `go mod tidy`。**文档同步**：`AGENTS.md` 依赖段版本号 v0.9.4 → v0.9.5。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...`、`go test ./probe/` 全绿；按要求**未部署**。
+
 ## 2026-12-11
 - chore(deps): **battlelab v0.9.3 → v0.9.4**（`agent_custom` 支持宿主注入额外键与写前闸门）——上游 `af75bea` 发版（tag `v0.9.4`）。该版本新增 `agent.ControlKey` 的宿主扩展键与写前闸门（`Read`/`Guard`/`Write`），首例消费方是 tanya 的 plan 模式；**本仓未引用 `ControlKey`/`WithControlKeys`/`Guard`**，代码零适配，只升 `go.mod`/`go.sum`。**升级方式**：`GOWORK=off GOPRIVATE='github.com/LaoQi/*' go get github.com/LaoQi/battlelab@v0.9.4`，随后 `go mod tidy`（新 tag 未进 sumdb 缓存）。**文档同步**：`AGENTS.md` 依赖段版本号 v0.9.3 → v0.9.4。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...`、`go test ./probe/` 全绿、`gofmt -l` 干净；按要求**未部署**。
 
