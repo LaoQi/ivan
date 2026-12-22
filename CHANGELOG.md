@@ -1,3 +1,6 @@
+## 2026-12-22
+- chore(deps): **battlelab v0.9.5 → v0.9.7**（工具轮内 `AppendNotice` 延后到 tool 结果之后）——上游 `5a230bf` 发版（tag `v0.9.7`，经 v0.9.6 一并为最新）：回合内响应带 `tool_calls` 时进入工具轮窗口，窗口内的 `AppendNotice` 排队到该轮全部 `tool` 结果之后补写并随轮落盘，窗口外行为不变；修复 `agent_custom` 外部键写历史事实行/`AfterTool` 钩子注入时夹在 `assistant(tool_calls)` 与 `tool` 消息之间导致严格上游 400 `No tool output found for tool call …`。本仓未引用外部键与 `AppendNotice` 工具轮内调用路径，**无代码适配**，只升 `go.mod`/`go.sum`。**升级方式**：`GOWORK=off go get github.com/LaoQi/battlelab@v0.9.7`，随后 `go mod tidy`。**文档同步**：`AGENTS.md` 依赖段版本号 v0.9.5 → v0.9.7。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...`（含 `probe`）全绿、`gofmt -l` 干净；按要求**未部署**。
+
 ## 2026-12-17
 - chore(deps): **battlelab v0.9.4 → v0.9.5**（`agent_custom` 清理 action 与 `AttachOps.Prune` 改名 `Clear`）——上游 `d40d15d` 发版（tag `v0.9.5`）。**破坏性面**：`AttachOps.Prune()` → `Clear()`、action 集合改 `get/set/clear`（不保留 `prune` 别名）；本仓未引用 `AttachOps`，代码零适配，只升 `go.mod`/`go.sum`。**升级方式**：`GOWORK=off GOPRIVATE='github.com/LaoQi/*' go get github.com/LaoQi/battlelab@v0.9.5`，随后 `go mod tidy`。**文档同步**：`AGENTS.md` 依赖段版本号 v0.9.4 → v0.9.5。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...`、`go test ./probe/` 全绿；按要求**未部署**。
 
