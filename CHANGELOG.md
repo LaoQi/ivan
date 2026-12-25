@@ -1,3 +1,6 @@
+## 2026-12-25
+- chore(deps): **battlelab v0.9.7 → v0.9.8**（vbash interactive 在 Linux 上实时上屏 stdout/stderr）——上游 `e8174c3` 发版（tag `v0.9.8`，含 `fdcd90e` 文档措辞修正）：`run_shell` 的 `interactive: true` 在 Linux 下命令 stdout/stderr 也实时上屏（显示尽力而为，`EAGAIN` 丢显示不丢捕获，工具结果仍完整捕获），`frameTTY` 写捕获并上屏，非 Linux/构造失败保留旧行为。本仓无代码适配，只升 `go.mod`/`go.sum`。**升级方式**：`GOWORK=off go get github.com/LaoQi/battlelab@v0.9.8`，随后 `go mod tidy`。**文档同步**：`AGENTS.md` 依赖段版本号 v0.9.7 → v0.9.8。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...`（含 `probe`）全绿、`gofmt -l` 干净；按要求**未部署**。
+
 ## 2026-12-22
 - chore(deps): **battlelab v0.9.5 → v0.9.7**（工具轮内 `AppendNotice` 延后到 tool 结果之后）——上游 `5a230bf` 发版（tag `v0.9.7`，经 v0.9.6 一并为最新）：回合内响应带 `tool_calls` 时进入工具轮窗口，窗口内的 `AppendNotice` 排队到该轮全部 `tool` 结果之后补写并随轮落盘，窗口外行为不变；修复 `agent_custom` 外部键写历史事实行/`AfterTool` 钩子注入时夹在 `assistant(tool_calls)` 与 `tool` 消息之间导致严格上游 400 `No tool output found for tool call …`。本仓未引用外部键与 `AppendNotice` 工具轮内调用路径，**无代码适配**，只升 `go.mod`/`go.sum`。**升级方式**：`GOWORK=off go get github.com/LaoQi/battlelab@v0.9.7`，随后 `go mod tidy`。**文档同步**：`AGENTS.md` 依赖段版本号 v0.9.5 → v0.9.7。**验证**（`GOWORK=off` 走发布版）：`go mod verify`、`go build/vet ./...`、`go test ./...`（含 `probe`）全绿、`gofmt -l` 干净；按要求**未部署**。
 
